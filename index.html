@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Palak 💖 Valentine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  height:100vh;
+  background: linear-gradient(135deg,#ff5f9e,#1b001f);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:white;
+}
+
+/* Card */
+.card{
+  width:330px;
+  padding:25px;
+  text-align:center;
+  border-radius:20px;
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(12px);
+  box-shadow:0 0 40px rgba(255,0,100,0.4);
+}
+
+h1{
+  font-size:1.6rem;
+  margin-bottom:10px;
+}
+
+#name{
+  color:#ffb3d9;
+}
+
+/* Typewriter text */
+#text{
+  min-height:60px;
+  font-size:0.95rem;
+  margin-bottom:20px;
+  opacity:0.9;
+}
+
+/* Buttons */
+.buttons{
+  display:flex;
+  gap:10px;
+}
+
+button{
+  flex:1;
+  padding:10px;
+  border:none;
+  border-radius:12px;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+#yes{
+  background:#ff4d8d;
+  color:white;
+}
+
+#no{
+  background:#333;
+  color:white;
+  position:relative;
+}
+
+/* Music */
+.music{
+  margin-top:15px;
+  cursor:pointer;
+  font-size:0.9rem;
+  opacity:0.85;
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:18px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-100vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1><span id="name">Palak</span>, will you be my Valentine? 💖</h1>
+  <div id="text"></div>
+
+  <div class="buttons">
+    <button id="yes">YES 💕</button>
+    <button id="no">NO 🙄</button>
+  </div>
+
+  <div class="music" onclick="toggleMusic()">🎵 Play music</div>
+</div>
+
+<audio id="song" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+/* Typewriter intro */
+const intro =
+"Bas ek sawaal hai… jo dil roz poochta hai ✨";
+let i = 0;
+function type(){
+  if(i < intro.length){
+    document.getElementById("text").innerHTML += intro.charAt(i);
+    i++;
+    setTimeout(type,50);
+  }
+}
+type();
+
+/* Music toggle */
+let playing=false;
+const song=document.getElementById("song");
+function toggleMusic(){
+  if(!playing){
+    song.play();
+    playing=true;
+  }else{
+    song.pause();
+    playing=false;
+  }
+}
+
+/* NO button escape */
+const noBtn=document.getElementById("no");
+noBtn.addEventListener("mouseover",()=>{
+  const x=Math.random()*200-100;
+  const y=Math.random()*200-100;
+  noBtn.style.transform=`translate(${x}px,${y}px)`;
+});
+
+/* YES button – SURPRISE MESSAGE */
+document.getElementById("yes").addEventListener("click",()=>{
+  document.body.innerHTML = `
+    <div style="
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+      background:linear-gradient(135deg,#ff5f9e,#1b001f);
+      color:white;">
+      <h1 style="font-size:1.8rem;line-height:1.6;">
+        Jab-jab wo humse poochti hai…<br>
+        <span style="opacity:0.9;">“Mujhme aisa kya hai?”</span><br><br>
+        Ab unhe kaise bataye…<br>
+        <span style="color:#ffb3d9;">
+        Unmein hi toh humein apna poora jahan milta hai 🤍✨
+        </span>
+      </h1>
+    </div>
+  `;
+});
+
+/* Floating hearts */
+function heart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💗";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(Math.random()*3+3)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+setInterval(heart,400);
+</script>
+
+</body>
+</html>
